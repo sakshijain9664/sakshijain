@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="square.css">
+    <title>triangle</title>
+</head>
+
+<body>
+
+    <div class="main">
+        <div class="nav-left">
+            <img src="calculator logo2.png" alt="logo" height="40px" width="40px">
+            <h1>Calculator</h1>
+        </div>
+
+        <div class="nav-right">
+             <ul>
+        <li class="nav-item"><a href="home.html" class="nav-link">Home</a></li>
+        <li class="nav-item"><a href="triangle.html" class="nav-link">Triangle</a></li>
+        <li class="nav-item"><a href="Rectangle .html" class="nav-link">Rectangle</a></li>
+        <li class="nav-item"><a href="Square.html" class="nav-link">Square</a></li>
+        <li class="nav-item"><a href="circle.html" class="nav-link">circle</a></li>
+        <li class="nav-item"><a href="cyliender.html" class="nav-link">cyliender</a></li>
+      </ul>
+        </div>
+    </div>
+
+
+    <div class="bg-container">
+        <!-- 1. Area -->
+        <div class="shape-section">
+            <h2> Area of a Square</h2>
+            <label>Side Length: <input type="number" id="side1"></label>
+            <button onclick="calcSquareArea()">Calculate Area</button>
+            <p id="result1"></p>
+        </div>
+
+        <!-- 2. Perimeter -->
+        <div class="shape-section">
+            <h2> Perimeter of a Square</h2>
+            <label>Side Length: <input type="number" id="side2"></label>
+            <button onclick="calcSquarePerimeter()">Calculate Perimeter</button>
+            <p id="result2"></p>
+        </div>
+
+        <!-- 3. Diagonal -->
+        <div class="shape-section">
+            <h2> Diagonal of a Square</h2>
+            <label>Side Length: <input type="number" id="side3"></label>
+            <button onclick="calcSquareDiagonal()">Calculate Diagonal</button>
+            <p id="result3"></p>
+        </div>
+
+        <!-- 4. Valid Square Check -->
+        <div class="shape-section">
+            <h2> Check if it is a Valid Square</h2>
+            <label>Length: <input type="number" id="length4"></label>
+            <label>Width: <input type="number" id="width4"></label>
+            <button onclick="checkIfSquare()">Check</button>
+            <p id="result4"></p>
+        </div>
+
+        <!-- 5. Print Square Pattern -->
+        <div class="shape-section">
+            <h2> Print Square Pattern (Stars)</h2>
+            <label>Side Length: <input type="number" id="side5"></label>
+            <button onclick="printSquarePattern()">Print</button>
+            <pre id="result5"></pre>
+        </div>
+    </div>
+
+    <script>
+    function calcSquareArea() {
+      const side = parseFloat(document.getElementById("side1").value);
+      if (side > 0) {
+        document.getElementById("result1").innerText = "Area = " + (side * side);
+      } else {
+        document.getElementById("result1").innerText = "Enter a valid side length.";
+      }
+    }
+
+    function calcSquarePerimeter() {
+      const side = parseFloat(document.getElementById("side2").value);
+      if (side > 0) {
+        document.getElementById("result2").innerText = "Perimeter = " + (4 * side);
+      } else {
+        document.getElementById("result2").innerText = "Enter a valid side length.";
+      }
+    }
+
+    function calcSquareDiagonal() {
+      const side = parseFloat(document.getElementById("side3").value);
+      if (side > 0) {
+        const diagonal = (Math.sqrt(2) * side).toFixed(2);
+        document.getElementById("result3").innerText = "Diagonal = " + diagonal;
+      } else {
+        document.getElementById("result3").innerText = "Enter a valid side length.";
+      }
+    }
+
+    function checkIfSquare() {
+      const length = parseFloat(document.getElementById("length4").value);
+      const width = parseFloat(document.getElementById("width4").value);
+      if (length > 0 && width > 0) {
+        const result = (length === width) ? "Yes, it is a square." : "No, it is a rectangle.";
+        document.getElementById("result4").innerText = result;
+      } else {
+        document.getElementById("result4").innerText = "Enter valid numbers.";
+      }
+    }
+
+    function printSquarePattern() {
+      const side = parseInt(document.getElementById("side5").value);
+      if (side > 0) {
+        let pattern = "";
+        for (let i = 0; i < side; i++) {
+          pattern += "* ".repeat(side).trim() + "\n";
+        }
+        document.getElementById("result5").innerText = pattern;
+      } else {
+        document.getElementById("result5").innerText = "Enter a valid number.";
+      }
+    }
+  </script>

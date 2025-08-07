@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="cyliender.css">
+  <title>Document</title>
+</head>
+
+<body>
+  <header>
+    <div class="main">
+      <div class="nav-left">
+        <img src="calculator logo2.png" alt="logo" height="40px" width="40px">
+        <h1>Calculator</h1>
+      </div>
+
+      <div class="nav-right">
+        <ul>
+          <li class="nav-item"><a href="home.html" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="triangle.html" class="nav-link">Triangle</a></li>
+          <li class="nav-item"><a href="Rectangle .html" class="nav-link">Rectangle</a></li>
+          <li class="nav-item"><a href="Square.html" class="nav-link">Square</a></li>
+          <li class="nav-item"><a href="circle.html" class="nav-link">circle</a></li>
+          <li class="nav-item"><a href="cyliender.html" class="nav-link">cyliender</a></li>
+        </ul>
+      </div>
+    </div>
+
+
+    <!-- Volume -->
+    <div class="bg-container">
+      <div class="shape-section">
+        <h2>1. Volume of a Cylinder</h2>
+        <label>Radius: <input type="number" id="radius1" /></label>
+        <label>Height: <input type="number" id="height1" /></label>
+        <button onclick="calculateVolume()">Calculate Volume</button>
+        <p id="result1"></p>
+      </div>
+
+      <!-- Surface Area -->
+      <div class="shape-section">
+        <h2>2. Surface Area of a Cylinder</h2>
+        <label>Radius: <input type="number" id="radius2" /></label>
+        <label>Height: <input type="number" id="height2" /></label>
+        <button onclick="calculateSurfaceArea()">Calculate Surface Area</button>
+        <p id="result2"></p>
+      </div>
+
+      <!-- Lateral Surface Area -->
+      <div class="shape-section">
+        <h2>3. Lateral Surface Area of a Cylinder</h2>
+        <label>Radius: <input type="number" id="radius3" /></label>
+        <label>Height: <input type="number" id="height3" /></label>
+        <button onclick="calculateLateralSurface()">Calculate Lateral Area</button>
+        <p id="result3"></p>
+      </div>
+
+      <!-- Valid Input Check -->
+      <div class="shape-section">
+        <h2>4. Check if Radius & Height are Valid</h2>
+        <label>Radius: <input type="number" id="radius4" /></label>
+        <label>Height: <input type="number" id="height4" /></label>
+        <button onclick="checkValidity()">Check Validity</button>
+        <p id="result4"></p>
+      </div>
+
+      <script>
+        function calculateVolume() {
+          const r = parseFloat(document.getElementById("radius1").value);
+          const h = parseFloat(document.getElementById("height1").value);
+          if (r > 0 && h > 0) {
+            const volume = Math.PI * r * r * h;
+            document.getElementById("result1").innerText = "Volume = " + volume.toFixed(2) + " units³";
+          } else {
+            document.getElementById("result1").innerText = "Enter valid radius and height.";
+          }
+        }
+
+        function calculateSurfaceArea() {
+          const r = parseFloat(document.getElementById("radius2").value);
+          const h = parseFloat(document.getElementById("height2").value);
+          if (r > 0 && h > 0) {
+            const surfaceArea = 2 * Math.PI * r * (r + h);
+            document.getElementById("result2").innerText = "Surface Area = " + surfaceArea.toFixed(2) + " units²";
+          } else {
+            document.getElementById("result2").innerText = "Enter valid radius and height.";
+          }
+        }
+
+        function calculateLateralSurface() {
+          const r = parseFloat(document.getElementById("radius3").value);
+          const h = parseFloat(document.getElementById("height3").value);
+          if (r > 0 && h > 0) {
+            const lateralArea = 2 * Math.PI * r * h;
+            document.getElementById("result3").innerText = "Lateral Surface Area = " + lateralArea.toFixed(2) + " units²";
+          } else {
+            document.getElementById("result3").innerText = "Enter valid radius and height.";
+          }
+        }
+
+        function checkValidity() {
+          const r = parseFloat(document.getElementById("radius4").value);
+          const h = parseFloat(document.getElementById("height4").value);
+          const isValid = r > 0 && h > 0;
+          document.getElementById("result4").innerText = isValid
+            ? "✅ Radius and Height are valid."
+            : "❌ Enter positive numbers for radius and height.";
+        }
+      </script>
+
+</body>
+
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login | Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<style>
+    * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  /* background: linear-gradient(120deg, #4e54c8, #8f94fb); */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  display: flex;
+  height: 400px;
+  width: 90%;
+  max-width: 1000px;
+  background-color: #fff;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(0,0,0,0.2);
+  animation: fadeIn 1.2s ease-in;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.left-box {
+  width: 50%;
+  /* background-color: #667eea; */
+  background-image: url(pexels-photo-5412499.webp);
+  color: white;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.left-box h1 { 
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+
+.left-box h2{
+  color: black;
+  font-size: 12px;
+  margin-top:55px;
+  margin-left: 80%;
+  
+}
+
+.left-box p {
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+.open-link {
+  margin-top: 30px;
+  color: #fff;
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+
+/* Right Login Form */
+.right-box {
+  width: 50%;
+  padding: 50px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.right-box h2 {
+  margin-bottom: 30px;
+  color: #333;
+}
+
+.right-box input {
+  padding: 12px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  width: 100%;
+  font-size: 16px;
+}
+
+.password-container {
+  position: relative;
+}
+
+.password-container input {
+  padding-right: 40px;
+}
+
+.toggle-password {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  cursor: pointer;
+  font-size: 18px;
+  user-select: none;
+}
+
+.right-box button {
+  padding: 12px 40px;
+  border: none;
+  border-radius: 8px;
+  background-color: #667eea;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.right-box button:hover {
+  background-color: #5a67d8;
+  transform: scale(1.03);
+}
+
+#error-message {
+  color: red;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+footer {
+  position: fixed;
+  bottom: 0;
+  height: 8%;
+  width: 100%;
+  background-color: #121212;
+  color: white;
+  text-align: center;
+  padding: 10px 0;
+  font-size: 18px;
+  box-shadow: 0 -4px 6px rgba(0,0,0,0.1);
+}
+
+@media only screen and (min-width: 798px) {
+  .overlay {
+    position: fixed;
+  }
+}
+</style>
+<body>
+ 
+  <!-- LOGIN CONTAINER -->
+  <div class="container fade-in">
+    <!-- Left Description -->
+    <div class="left-box">
+      <h1>Mathematical Calculator</h1>
+      <p>This calculator helps you solve basic math operations easily and quickly.</p>
+      <p>Use it for addition, subtraction, multiplication, and division!</p>
+      <a href="calculator.html" class="open-link">Open Calculator Without Login →</a>
+    </div>
+
+    <!-- Right Login Form -->
+    <div class="right-box">
+      <h2>Login to Calculator</h2>
+      <form onsubmit="return validateLogin()">
+        <input type="text" id="username" placeholder="Username" required />
+
+        <div class="password-container">
+          <input type="password" id="password" placeholder="Password" required />
+          <span class="toggle-password" onclick="togglePassword()">👁️</span>
+        </div>
+
+        <button type="submit">Login</button>
+        <p id="error-message"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy;  Smart Calculator,you can easily calculate basic mathmetics. </p>
+    <p>created by Sakshi @2025</p>
+  </footer>
+
+
+  <script>
+    function validateLogin() {
+      const user = document.getElementById("username").value;
+      const pass = document.getElementById("password").value;
+
+      if (user === "admin" && pass === "1234") {
+        window.location.href = "calculator.html";
+        return false;
+      } else {
+        document.getElementById("error-message").textContent = "Invalid credentials!";
+        return false;
+      }
+    }
+
+    function togglePassword() {
+      const pwd = document.getElementById("password");
+      pwd.type = pwd.type === "password" ? "text" : "password";
+    }
+  </script>
+</body>
+</html>

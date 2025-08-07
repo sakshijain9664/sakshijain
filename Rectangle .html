@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="Rectangle.css">
+  <title>Airthmatic</title>
+</head>
+
+<body>
+  <div class="main">
+    <div class="nav-left">
+      <img src="calculator logo2.png" alt="logo" height="40px" width="40px">
+      <h1>Calculator</h1>
+    </div>
+
+    <div class="nav-right">
+      <ul>
+        <li class="nav-item"><a href="home.html" class="nav-link">Home</a></li>
+        <li class="nav-item"><a href="triangle.html" class="nav-link">Triangle</a></li>
+        <li class="nav-item"><a href="Rectangle .html" class="nav-link">Rectangle</a></li>
+        <li class="nav-item"><a href="Square.html" class="nav-link">Square</a></li>
+        <li class="nav-item"><a href="circle.html" class="nav-link">circle</a></li>
+        <li class="nav-item"><a href="cyliender.html" class="nav-link">cyliender</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="bg-container">
+    <div class="shape-section">
+      <h2>1. Area of Rectangle</h2>
+      <label>Length: <input type="number" id="length1"></label>
+      <label>Width: <input type="number" id="width1"></label>
+      <button onclick="calcArea()">Calculate Area</button>
+      <p id="result1"></p>
+    </div>
+
+
+    <!-- Perimeter -->
+    <div class="shape-section">
+      <h2>2. Perimeter of Rectangle</h2>
+      <label>Length: <input type="number" id="length2"></label>
+      <label>Width: <input type="number" id="width2"></label>
+      <button onclick="calcPerimeter()">Calculate Perimeter</button>
+      <p id="result2"></p>
+    </div>
+
+    <!-- Is Square? -->
+    <div class="shape-section">
+      <h2>3. Check if it is a Square</h2>
+      <label>Length: <input type="number" id="length3"></label>
+      <label>Width: <input type="number" id="width3"></label>
+      <button onclick="isSquare()">Check</button>
+      <p id="result3"></p>
+    </div>
+
+    <!-- Diagonal -->
+    <div class="shape-section">
+      <h2>4. Diagonal of Rectangle</h2>
+      <label>Length: <input type="number" id="length4"></label>
+      <label>Width: <input type="number" id="width4"></label>
+      <button onclick="calcDiagonal()">Calculate Diagonal</button>
+      <p id="result4"></p>
+    </div>
+
+    <!-- Pattern -->
+    <div class="shape-section">
+      <h2>5. Print Rectangle Pattern (Stars)</h2>
+      <label>Rows: <input type="number" id="rows5"></label>
+      <label>Columns: <input type="number" id="cols5"></label>
+      <button onclick="printPattern()">Print Pattern</button>
+      <pre id="result5" style="background:#eee; padding:10px;"></pre>
+    </div>
+
+
+   <script>
+  function calcArea() {
+    const l = +document.getElementById("length1").value;
+    const w = +document.getElementById("width1").value;
+    document.getElementById("result1").innerText = "Area = " + (l * w);
+  }
+
+  function calcPerimeter() {
+    const l = +document.getElementById("length2").value;
+    const w = +document.getElementById("width2").value;
+    document.getElementById("result2").innerText = "Perimeter = " + (2 * (l + w));
+  }
+
+  function isSquare() {
+    const l = +document.getElementById("length3").value;
+    const w = +document.getElementById("width3").value;
+    document.getElementById("result3").innerText = l === w ? "Yes, it's a Square." : "No, it's a Rectangle.";
+  }
+
+  function calcDiagonal() {
+    const l = +document.getElementById("length4").value;
+    const w = +document.getElementById("width4").value;
+    const diagonal = Math.sqrt(l * l + w * w).toFixed(2);
+    document.getElementById("result4").innerText = "Diagonal = " + diagonal;
+  }
+
+  function printPattern() {
+    const rows = +document.getElementById("rows5").value;
+    const cols = +document.getElementById("cols5").value;
+    let pattern = "";
+    for (let i = 0; i < rows; i++) {
+      pattern += "* ".repeat(cols).trim() + "\n";
+    }
+    document.getElementById("result5").innerText = pattern;
+  }
+</script>
+</body>
+
+</html>

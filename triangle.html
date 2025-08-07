@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="triangle.css">
+  <title>triangle</title>
+</head>
+
+<body>
+
+  <div class="main">
+    <div class="nav-left">
+      <img src="calculator logo2.png" alt="logo" height="40px" width="40px">
+      <h1>Calculator</h1>
+    </div>
+
+    <div class="nav-right">
+       <ul>
+        <li class="nav-item"><a href="home.html" class="nav-link">Home</a></li>
+        <li class="nav-item"><a href="triangle.html" class="nav-link">Triangle</a></li>
+        <li class="nav-item"><a href="Rectangle .html" class="nav-link">Rectangle</a></li>
+        <li class="nav-item"><a href="Square.html" class="nav-link">Square</a></li>
+        <li class="nav-item"><a href="circle.html" class="nav-link">circle</a></li>
+        <li class="nav-item"><a href="cyliender.html" class="nav-link">cyliender</a></li>
+      </ul>
+    </div>
+  </div>
+
+
+  <div class="bg-container">
+    <div class="shape-section">
+      <h2>Triangle Area Calculator</h2>
+      <input type="number" id="base" placeholder="Base">
+      <input type="number" id="height" placeholder="Height">
+      <button onclick="calculateTriangle()">Calculate</button>
+      <p id="triangleResult"></p>
+    </div>
+
+    <div class="shape-section">
+      <h2>2. Area using Heron's Formula</h2>
+      <label>Side A: <input type="number" id="a2"></label>
+      <label>Side B: <input type="number" id="b2"></label>
+      <label>Side C: <input type="number" id="c2"></label>
+      <button onclick="calcHeronArea()">Calculate</button>
+      <p id="result2"></p>
+    </div>
+
+    <!-- Section 3: Triangle Validity -->
+    <div class="shape-section">
+      <h2>3. Check if Valid Triangle</h2>
+      <label>Side A: <input type="number" id="a3"></label>
+      <label>Side B: <input type="number" id="b3"></label>
+      <label>Side C: <input type="number" id="c3"></label>
+      <button onclick="checkTriangle()">Check</button>
+      <p id="result3"></p>
+    </div>
+
+    <!-- Section 4: Triangle Type -->
+    <div class="shape-section">
+      <h2>4. Triangle Type</h2>
+      <label>Side A: <input type="number" id="a4"></label>
+      <label>Side B: <input type="number" id="b4"></label>
+      <label>Side C: <input type="number" id="c4"></label>
+      <button onclick="triangleType()">Find Type</button>
+      <p id="result4"></p>
+    </div>
+
+    <!-- Section 5: Right-Angled Triangle -->
+    <div class="shape-section">
+      <h2>5. Check Right-Angled Triangle</h2>
+      <label>Side A: <input type="number" id="a5"></label>
+      <label>Side B: <input type="number" id="b5"></label>
+      <label>Side C: <input type="number" id="c5"></label>
+      <button onclick="checkRightAngle()">Check</button>
+      <p id="result5"></p>
+    </div>
+
+  </div>
+
+  <script>
+    function calculateTriangle() {
+      const base = document.getElementById("base").value;
+      const height = document.getElementById("height").value;
+      const area = (base * height) / 2;
+      document.getElementById("triangleResult").textContent = `The area of the triangle is ${area}`;
+    }
+
+    function calcHeronArea() {
+      const a = +document.getElementById("a2").value;
+      const b = +document.getElementById("b2").value;
+      const c = +document.getElementById("c2").value;
+      const s = (a + b + c) / 2;
+      const area = Math.sqrt(s * (s - a) * (s - b) * (s - c));
+      if (!isNaN(area)) {
+        document.getElementById("result2").innerText = "Area = " + area.toFixed(2);
+      } else {
+        document.getElementById("result2").innerText = "Invalid triangle sides.";
+      }
+    }
+
+    function checkTriangle() {
+      const a = +document.getElementById("a3").value;
+      const b = +document.getElementById("b3").value;
+      const c = +document.getElementById("c3").value;
+      if (a + b > c && b + c > a && a + c > b) {
+        document.getElementById("result3").innerText = "Yes, it is a valid triangle.";
+      } else {
+        document.getElementById("result3").innerText = "No, it's not a valid triangle.";
+      }
+    }
+
+    function triangleType() {
+      const a = +document.getElementById("a4").value;
+      const b = +document.getElementById("b4").value;
+      const c = +document.getElementById("c4").value;
+      if (a === b && b === c) {
+        document.getElementById("result4").innerText = "Equilateral Triangle";
+      } else if (a === b || b === c || a === c) {
+        document.getElementById("result4").innerText = "Isosceles Triangle";
+      } else {
+        document.getElementById("result4").innerText = "Scalene Triangle";
+      }
+    }
+
+    function checkRightAngle() {
+      let sides = [
+        +document.getElementById("a5").value,
+        +document.getElementById("b5").value,
+        +document.getElementById("c5").value
+      ].sort((x, y) => x - y);
+
+      if (sides[0] ** 2 + sides[1] ** 2 === sides[2] ** 2) {
+        document.getElementById("result5").innerText = "Yes, it's a Right-Angled Triangle.";
+      } else {
+        document.getElementById("result5").innerText = "No, it's not a Right-Angled Triangle.";
+      }
+    }
+
+    function calculateRectangle() {
+      const length = document.getElementById("length").value;
+      const width = document.getElementById("width").value;
+      const area = length * width;
+      document.getElementById("rectangleResult").textContent = `The area of the rectangle is ${area}`;
+    }
+
+    function calculateSquare() {
+      const base = document.getElementById("squareBase").value;
+      const height = document.getElementById("squareHeight").value;
+      const area = base * height;
+      document.getElementById("squareResult").textContent = `The area of the square is ${area}`;
+    }
+
+    function calculateCylinder() {
+      const radius = document.getElementById("radius").value;
+      const height = document.getElementById("cylinderHeight").value;
+      const area = 2 * Math.PI * radius * (radius + height);
+      document.getElementById("cylinderResult").textContent = `The surface area of the cylinder is ${area.toFixed(2)}`;
+    }
+
+    function calculateCircle() {
+      const radius = document.getElementById("circleRadius").value;
+      const area = Math.PI * (radius ** 2);
+      document.getElementById("circleResult").textContent = `The area of the circle is ${area.toFixed(2)}`;
+    }
+  </script>
+</body>
+
+</html>

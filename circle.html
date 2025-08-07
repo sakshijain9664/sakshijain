@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="circle.css">
+    <title>triangle</title>
+</head>
+
+<body>
+
+    <div class="main">
+        <div class="nav-left">
+            <img src="calculator logo2.png" alt="logo" height="40px" width="40px">
+            <h1>Calculator</h1>
+        </div>
+
+        <div class="nav-right">
+            <ul>
+                <li class="nav-item"><a href="home.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="triangle.html" class="nav-link">Triangle</a></li>
+                <li class="nav-item"><a href="Rectangle .html" class="nav-link">Rectangle</a></li>
+                <li class="nav-item"><a href="Square.html" class="nav-link">Square</a></li>
+                <li class="nav-item"><a href="circle.html" class="nav-link">circle</a></li>
+                <li class="nav-item"><a href="cyliender.html" class="nav-link">cyliender</a></li>
+            </ul>
+        </div>
+    </div>
+
+
+    <div class="bg-container">
+<div class="shape-section">
+  <h2>1. Area of a Circle</h2>
+  <label>Radius: <input type="number" id="radius1"></label>
+  <button onclick="calcArea()">Calculate Area</button>
+  <p id="result1"></p>
+</div>
+
+<!-- Circumference -->
+<div class="shape-section">
+  <h2>2. Circumference of a Circle</h2>
+  <label>Radius: <input type="number" id="radius2"></label>
+  <button onclick="calcCircumference()">Calculate Circumference</button>
+  <p id="result2"></p>
+</div>
+
+<!-- Diameter -->
+<div class="shape-section">
+  <h2>3. Diameter of a Circle</h2>
+  <label>Radius: <input type="number" id="radius3"></label>
+  <button onclick="calcDiameter()">Calculate Diameter</button>
+  <p id="result3"></p>
+</div>
+
+<!-- Valid Radius Check -->
+<div class="shape-section">
+  <h2>4. Check if Valid Radius</h2>
+  <label>Enter Radius: <input type="number" id="radius4"></label>
+  <button onclick="checkRadius()">Check</button>
+  <p id="result4"></p>
+</div>
+
+<!-- Circle ASCII Pattern -->
+<div class="shape-section">
+  <h2>5. Show Circle Pattern (ASCII Approximation)</h2>
+  <label>Size (3 to 10 recommended): <input type="number" id="size5"></label>
+  <button onclick="drawCirclePattern()">Draw Pattern</button>
+  <pre id="result5"></pre>
+</div>
+
+<script>
+  function calcArea() {
+    const r = parseFloat(document.getElementById("radius1").value);
+    if (r > 0) {
+      const area = Math.PI * r * r;
+      document.getElementById("result1").innerText = "Area = " + area.toFixed(2);
+    } else {
+      document.getElementById("result1").innerText = "Please enter a valid radius.";
+    }
+  }
+
+  function calcCircumference() {
+    const r = parseFloat(document.getElementById("radius2").value);
+    if (r > 0) {
+      const circ = 2 * Math.PI * r;
+      document.getElementById("result2").innerText = "Circumference = " + circ.toFixed(2);
+    } else {
+      document.getElementById("result2").innerText = "Please enter a valid radius.";
+    }
+  }
+
+  function calcDiameter() {
+    const r = parseFloat(document.getElementById("radius3").value);
+    if (r > 0) {
+      const dia = 2 * r;
+      document.getElementById("result3").innerText = "Diameter = " + dia;
+    } else {
+      document.getElementById("result3").innerText = "Please enter a valid radius.";
+    }
+  }
+
+  function checkRadius() {
+    const r = parseFloat(document.getElementById("radius4").value);
+    const msg = (r > 0) ? "✅ Valid Radius" : "❌ Not a Valid Radius";
+    document.getElementById("result4").innerText = msg;
+  }
+
+  function drawCirclePattern() {
+    const size = parseInt(document.getElementById("size5").value);
+    let output = "";
+
+    for (let i = -size; i <= size; i++) {
+      for (let j = -size; j <= size; j++) {
+        const d = Math.sqrt(i*i + j*j);
+        output += (d >= size - 0.5 && d <= size + 0.5) ? "* " : "  ";
+      }
+      output += "\n";
+    }
+    document.getElementById("result5").innerText = output;
+  }
+</script>
+
+</body>
+</html>
